@@ -15,6 +15,7 @@
 	var sbarEl = document.getElementById("sbar");
 	var thumbEl = document.getElementById("sbar-thumb");
 
+	var isDisplay = document.body.classList.contains("display");
 	var knownKeys = null;
 	var lastSignature = "";
 	var timer = 0;
@@ -51,12 +52,14 @@
 
 		var seen = {};
 		var fresh = [];
+		var freshKeys = [];
 		var fragment = document.createDocumentFragment();
 		entries.forEach(function (entry, index) {
 			var key = entryKey(entry);
 			seen[key] = true;
 			var li = document.createElement("li");
 			li.className = "lb-row";
+			li.dataset.key = key;
 			li.appendChild(cell("lb-rank", (index + 1) + "."));
 			li.appendChild(cell("lb-name", entry.player_name ? entry.player_name : "Anonymous"));
 			li.appendChild(cell("lb-time", formatTime(Number(entry.time_seconds))));
@@ -64,6 +67,7 @@
 			if (knownKeys && !knownKeys[key]) {
 				li.classList.add("lb-row--new");
 				fresh.push(li);
+				freshKeys.push(key);
 			}
 			fragment.appendChild(li);
 		});
@@ -74,16 +78,18 @@
 		emptyEl.hidden = entries.length > 0;
 		knownKeys = seen;
 
-		if (fresh.length) {
+		if (fresh.length && !isDisplay) {
 			fresh[0].scrollIntoView({ block: "nearest", behavior: "smooth" });
 			setTimeout(function () {
 				fresh.forEach(function (li) { li.classList.remove("lb-row--new"); });
 			}, HIGHLIGHT_MS);
 		}
 		updateScrollbar();
+		document.dispatchEvent(new CustomEvent("leaderboard:render", { detail: { count: entries.length, fresh: freshKeys } }));
 	}
 
 	function updateScrollbar() {
+		if (!sbarEl || !thumbEl) return;
 		var max = rowsEl.scrollHeight - rowsEl.clientHeight;
 		sbarEl.hidden = max <= 1;
 		if (max <= 1) return;
@@ -92,9 +98,11 @@
 	}
 
 	function setStatus(text, isError) {
-		statusEl.textContent = text;
-		statusEl.classList.toggle("is-error", !!isError);
-		liveEl.classList.toggle("is-offline", !!isError);
+		if (statusEl) {
+			statusEl.textContent = text;
+			statusEl.classList.toggle("is-error", !!isError);
+		}
+		if (liveEl) liveEl.classList.toggle("is-offline", !!isError);
 	}
 
 	function fetchLeaderboard() {
@@ -138,7 +146,7 @@
 		var meta = document.querySelector('meta[name="site-url"]');
 		var configured = meta && meta.content.trim();
 		if (configured) return configured;
-		return location.origin + location.pathname.replace(/index\.html$/, "");
+		return location.origin + location.pathname.replace(/index\.html$/, "").replace(/display\/?$/, "");
 	}
 
 	function renderQr() {
