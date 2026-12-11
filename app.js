@@ -164,7 +164,7 @@
 				if (qr.isDark(r, c)) path += "M" + (c + quiet) + " " + (r + quiet) + "h1v1h-1z";
 			}
 		}
-		host.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + " " + size + '" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="' + size + '" height="' + size + '" fill="#f2e6df"/><path d="' + path + '" fill="#1c1515"/></svg>';
+		host.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + " " + size + '" shape-rendering="crispEdges" role="img" aria-label="QR code"><path d="' + path + '" fill="#1c1515"/></svg>';
 	}
 
 	rowsEl.addEventListener("scroll", updateScrollbar, { passive: true });

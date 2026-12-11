@@ -394,7 +394,7 @@ html, body {
 	bottom: calc(4 * var(--u));
 	width: calc(21 * var(--u));
 	padding: calc(1.4 * var(--u));
-	background: var(--cream);
+	background: rgba(242, 230, 223, 0.82);
 	color: var(--ink);
 	box-shadow: 0 calc(0.6 * var(--u)) calc(2.5 * var(--u)) rgba(0, 0, 0, 0.45);
 	transform: rotate(1.5deg);

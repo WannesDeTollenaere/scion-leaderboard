@@ -284,7 +284,7 @@ body.is-idle, body.is-idle * {
 	bottom: 5vh;
 	width: 36vh;
 	padding: 2.2vh;
-	background: var(--cream);
+	background: rgba(242, 230, 223, 0.82);
 	color: var(--ink);
 	box-shadow: 0 1vh 4vh rgba(0, 0, 0, 0.55);
 	transform: rotate(1.5deg);
