@@ -8,6 +8,8 @@ The QR code in the bottom-right corner points to wherever the page is hosted. To
 
 `https://wannesdetollenaere.github.io/scion-leaderboard/display/` is a version for a TV or monitor: bigger text, 10 ranks per page (switching every 10 seconds), the QR code, and no itch.io button. After 30 seconds of leaderboard it plays a video, then the leaderboard animates back in, and so on. New times jump to their page and light up red.
 
+`/display2/` is the same display without the video: the leaderboard stays up and keeps paging.
+
 Videos live in `display/videos/`. To add or swap one, put the file in that folder and list its name in `videos` in `display/index.html`; several names play in turn, one per break. GitHub allows files up to 100 MB. Without any video the leaderboard just stays up.
 
 Settings at the top of `display/index.html`: `leaderboardSeconds` (30), `pageSeconds` (10), `rowsPerPage` (10), `videos` and `sound`.

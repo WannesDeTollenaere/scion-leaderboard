@@ -146,7 +146,7 @@
 		var meta = document.querySelector('meta[name="site-url"]');
 		var configured = meta && meta.content.trim();
 		if (configured) return configured;
-		return location.origin + location.pathname.replace(/index\.html$/, "").replace(/display\/?$/, "");
+		return location.origin + location.pathname.replace(/index\.html$/, "").replace(/display2?\/?$/, "");
 	}
 
 	function renderQr() {
