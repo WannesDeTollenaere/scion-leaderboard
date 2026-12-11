@@ -117,9 +117,7 @@ body.is-idle, body.is-idle * {
 	display: flex;
 	align-items: flex-end;
 	justify-content: space-between;
-	padding-bottom: 1vh;
-	margin-bottom: 1.2vh;
-	border-bottom: 0.3vh solid var(--ink);
+	margin-bottom: 1.6vh;
 }
 
 .lb-title h1 {
@@ -129,6 +127,14 @@ body.is-idle, body.is-idle * {
 	letter-spacing: 0.6vh;
 	text-transform: uppercase;
 	-webkit-text-stroke: 0.04vh var(--ink);
+}
+
+.lb-title h1::after {
+	content: "";
+	display: block;
+	width: 60%;
+	margin-top: 0.6vh;
+	border-bottom: 0.3vh solid var(--ink);
 }
 
 .lb-row {

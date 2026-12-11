@@ -127,9 +127,7 @@ html, body {
 	display: flex;
 	align-items: flex-end;
 	justify-content: space-between;
-	padding-bottom: calc(0.667 * var(--u));
 	margin-bottom: calc(2.5 * var(--u));
-	border-bottom: calc(0.167 * var(--u)) solid var(--ink);
 	font-size: calc(1.833 * var(--u));
 	letter-spacing: calc(0.333 * var(--u));
 	text-transform: uppercase;
@@ -139,6 +137,14 @@ html, body {
 	margin: 0;
 	font: inherit;
 	letter-spacing: inherit;
+}
+
+.lb-title h1::after {
+	content: "";
+	display: block;
+	width: 60%;
+	margin-top: calc(0.667 * var(--u));
+	border-bottom: calc(0.167 * var(--u)) solid var(--ink);
 }
 
 .lb-row {
