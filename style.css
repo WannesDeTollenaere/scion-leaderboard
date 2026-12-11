@@ -431,7 +431,7 @@ html, body {
 		top: auto;
 		z-index: 5;
 		width: 100%;
-		padding: 24% 10% 24%;
+		padding: 24% 10% 20%;
 		background: url("assets/paper.webp") 50% 50% / 118% 104% no-repeat;
 	}
 
@@ -440,7 +440,7 @@ html, body {
 	}
 
 	.lb-scroll {
-		height: max(calc(38.34 * var(--u)), 48svh);
+		height: max(calc(38.34 * var(--u)), 42svh);
 	}
 
 	.lb-sbar {
@@ -453,7 +453,7 @@ html, body {
 		left: auto;
 		bottom: auto;
 		width: 100%;
-		margin-top: calc(4 * var(--u));
+		margin-top: calc(-4 * var(--u));
 		animation-delay: 0.6s;
 	}
 
