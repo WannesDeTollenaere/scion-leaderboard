@@ -10,7 +10,7 @@ The QR code in the bottom-right corner points to wherever the page is hosted. To
 
 `/display2/` is the same display without the video: the leaderboard stays up and keeps paging.
 
-`/display3/` plays an animated logo moment instead of the video: a red brush stroke sweeps across, the Scion logo resolves out of a blur with embers rising around it, a tagline writes itself in underneath, and then the leaderboard animates back in. Settings at the top of `display3/index.html`: `logoSeconds` (10, minimum 6) and `taglines`, a list that rotates by one per break (`["Be the best Veyr"]`; an empty list shows the logo alone). With reduced motion turned on in the operating system, the logo and tagline simply fade in and out. The logo is `assets/logo.webp`, exported from the game's `UI_Scion_LogoTitle` texture.
+`/display3/` plays an animated logo moment instead of the video: a red brush stroke sweeps across, the Scion logo resolves out of a blur with embers rising around it, a tagline writes itself in underneath, and then the leaderboard animates back in. Settings at the top of `display3/index.html`: `logoSeconds` (10, minimum 6) and `taglines`, a list that rotates by one per break (`["One Path To Revenge"]`; an empty list shows the logo alone). With reduced motion turned on in the operating system, the logo and tagline simply fade in and out. The logo is `assets/logo.webp`, exported from the game's `UI_Scion_LogoTitle` texture.
 
 Videos live in `display/videos/`. To add or swap one, put the file in that folder and list its name in `videos` in `display/index.html`; several names play in turn, one per break. GitHub allows files up to 100 MB. Without any video the leaderboard just stays up.
 
