@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Scion · Best Times</title>
+	<meta name="description" content="Live speedrun leaderboard for Scion. Play it on itch.io.">
+	<meta name="theme-color" content="#140909">
+	<meta property="og:title" content="Scion · Best Times">
+	<meta property="og:description" content="Live speedrun leaderboard for Scion. Play it on itch.io.">
+	<meta name="site-url" content="">
+	<link rel="preload" href="fonts/Almendra-Regular.ttf" as="font" type="font/ttf" crossorigin>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="screen">
+		<div class="backdrop"></div>
+		<div class="note"><div class="note-paper"></div></div>
+
+		<main class="leaderboard" aria-labelledby="lb-title">
+			<div class="lb-title">
+				<h1 id="lb-title">Best Times</h1>
+				<span class="lb-live" title="Refreshes every 5 seconds"><i></i>Live</span>
+			</div>
+			<div class="lb-row lb-row--header" aria-hidden="true">
+				<div class="lb-rank"></div>
+				<div class="lb-name">Name</div>
+				<div class="lb-time">Time</div>
+				<div class="lb-deaths">Deaths</div>
+			</div>
+			<div class="lb-scroll-wrap">
+				<ol class="lb-scroll" id="rows" aria-live="polite"></ol>
+				<div class="lb-sbar" id="sbar" hidden>
+					<div class="lb-sbar-track"></div>
+					<div class="lb-sbar-thumb" id="sbar-thumb"></div>
+				</div>
+				<div class="lb-empty" id="empty" hidden>No times yet</div>
+			</div>
+			<div class="lb-status" id="status">Loading…</div>
+		</main>
+
+		<div class="vignette"></div>
+		<div class="art">
+			<div class="art-brush"></div>
+			<div class="art-figure"><div class="art-figure-float"></div></div>
+		</div>
+
+		<nav class="menu">
+			<a class="item" href="https://wannesdetollenaere.itch.io/scion" target="_blank" rel="noopener">
+				<span class="brush"></span><span class="brush-hover"></span><span class="label">Play on itch.io</span>
+			</a>
+		</nav>
+
+		<aside class="qr" aria-label="QR code to this page">
+			<div class="qr-code" id="qr"></div>
+			<div class="qr-label">Scan for the live leaderboard</div>
+		</aside>
+	</div>
+
+	<script src="qr.js"></script>
+	<script src="app.js"></script>
+</body>
+</html>
