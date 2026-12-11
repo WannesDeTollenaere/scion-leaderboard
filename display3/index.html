@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Scion · Best Times · Display (logo)</title>
+	<meta name="robots" content="noindex">
+	<meta name="theme-color" content="#140909">
+	<meta name="site-url" content="">
+	<link rel="preload" href="../fonts/Almendra-Regular.ttf" as="font" type="font/ttf" crossorigin>
+	<link rel="stylesheet" href="../display/display.css?v=2">
+	<link rel="stylesheet" href="logo.css?v=1">
+	<link rel="preload" href="../assets/logo.webp" as="image">
+	<script>
+		window.SCION_DISPLAY = {
+			leaderboardSeconds: 30,
+			pageSeconds: 10,
+			rowsPerPage: 10,
+			logoSeconds: 10,
+			taglines: ["Be the best Veyr"]
+		};
+	</script>
+</head>
+<body class="display">
+	<div class="screen" id="screen">
+		<div class="backdrop"></div>
+		<div class="art">
+			<div class="art-brush"></div>
+			<div class="art-figure"><div class="art-figure-float"></div></div>
+		</div>
+
+		<main class="board">
+			<div class="board-paper"></div>
+			<div class="leaderboard">
+				<div class="lb-title">
+					<h1>Best Times</h1>
+				</div>
+				<div class="lb-row lb-row--header" aria-hidden="true">
+					<div class="lb-rank"></div>
+					<div class="lb-name">Name</div>
+					<div class="lb-time">Time</div>
+					<div class="lb-deaths">Deaths</div>
+				</div>
+				<ol class="lb-scroll" id="rows"></ol>
+				<div class="lb-empty" id="empty" hidden>No times yet</div>
+				<div class="lb-footer">
+					<div class="lb-status" id="status"></div>
+				</div>
+			</div>
+		</main>
+
+		<aside class="qr">
+			<div class="qr-code" id="qr"></div>
+			<div class="qr-label">Scan for the<br>live leaderboard</div>
+		</aside>
+
+		<div class="vignette"></div>
+	</div>
+
+	<div class="video-layer" id="video-layer">
+		<video id="video" playsinline preload="none"></video>
+	</div>
+
+	<div class="logo-layer" id="logo-layer" aria-hidden="true">
+		<div class="logo-backdrop"></div>
+		<canvas class="logo-embers" id="logo-embers"></canvas>
+		<div class="logo-stage">
+			<div class="logo-mark">
+				<div class="logo-band"><div class="logo-band-mask"><div class="logo-band-paint"></div></div></div>
+				<div class="logo-glow"></div>
+				<div class="logo-glyph">
+					<div class="logo-echo"></div>
+					<div class="logo-image"></div>
+				</div>
+			</div>
+			<div class="logo-tagline" id="logo-tagline"></div>
+		</div>
+		<div class="logo-vignette"></div>
+	</div>
+
+
+	<script src="../qr.js?v=2"></script>
+	<script src="../app.js?v=4"></script>
+	<script src="logo.js?v=1"></script>
+	<script src="../display/display.js?v=3"></script>
+</body>
+</html>

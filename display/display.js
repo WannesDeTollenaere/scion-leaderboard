@@ -136,7 +136,22 @@
 		});
 	}
 
+	function playInterlude() {
+		if (phase !== "board") return;
+		phase = "interlude";
+		clearInterval(pageTimer);
+		screen.classList.remove("is-in");
+		screen.classList.add("is-out");
+		window.SCION_INTERLUDE.play(function () {
+			if (phase === "interlude") showBoard();
+		});
+	}
+
 	function playNextVideo() {
+		if (window.SCION_INTERLUDE) {
+			playInterlude();
+			return;
+		}
 		findPlayable(videoSources(), 0).then(function (src) {
 			if (!src || phase !== "board") {
 				boardTimer = setTimeout(playNextVideo, config.leaderboardSeconds * 1000);
@@ -222,6 +237,7 @@
 		var key = event.key.toLowerCase();
 		if (key === "n") {
 			if (phase === "video") endVideo();
+			else if (phase === "interlude") window.SCION_INTERLUDE.skip();
 			else if (phase === "board") { clearTimeout(boardTimer); playNextVideo(); }
 		} else if (key === "f") {
 			if (document.fullscreenElement) document.exitFullscreen();
