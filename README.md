@@ -8,16 +8,11 @@ The QR code in the bottom-right corner points to wherever the page is hosted. To
 
 `https://wannesdetollenaere.github.io/scion-leaderboard/display/` is a version for a TV or monitor: bigger text, 10 ranks per page (switching every 10 seconds), the QR code, and no itch.io button. After 30 seconds of leaderboard it plays a video, then the leaderboard animates back in, and so on. New times jump to their page and light up red.
 
-Adding a video, either way works:
-
-- **For every display:** put the file in the `display` folder as `video.mp4` and push it. GitHub allows files up to 100 MB. To play several videos in turn, list them in `videos` in `display/index.html`.
-- **On one computer only:** open the display page, press **V** and pick a video file. It stays on that computer (also after a restart) and is used instead of the site's video. **Shift+V** removes it.
-
-Without any video the leaderboard just stays up.
+Videos live in `display/videos/`. To add or swap one, put the file in that folder and list its name in `videos` in `display/index.html`; several names play in turn, one per break. GitHub allows files up to 100 MB. Without any video the leaderboard just stays up.
 
 Settings at the top of `display/index.html`: `leaderboardSeconds` (30), `pageSeconds` (10), `rowsPerPage` (10), `videos` and `sound`.
 
-Keys: **F** fullscreen, **N** skip to the next part, **V** / **Shift+V** choose or remove the video. Moving the mouse shows these; the cursor hides after 4 seconds. Browsers only play sound after someone has clicked or pressed a key on the page once, so press **F** after opening it; until then the video plays muted.
+Keys: **F** fullscreen, **N** skip to the next part. The cursor hides after 4 seconds without mouse movement. Browsers only play sound after someone has clicked or pressed a key on the page once, so press **F** after opening it; until then the video plays muted.
 
 ## Publish on GitHub Pages
 

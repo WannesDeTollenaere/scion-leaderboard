@@ -14,8 +14,6 @@
 	var pagesEl = document.getElementById("pages");
 	var videoLayer = document.getElementById("video-layer");
 	var video = document.getElementById("video");
-	var picker = document.getElementById("video-picker");
-	var hintVideo = document.getElementById("hint-video");
 
 	var phase = "board";
 	var page = 0;
@@ -23,7 +21,6 @@
 	var pageTimer = 0;
 	var watchdog = 0;
 	var videoIndex = 0;
-	var localVideoUrl = "";
 	var pendingFresh = [];
 	var idleTimer = 0;
 	var introStart = 0;
@@ -132,11 +129,10 @@
 	}
 
 	function videoSources() {
-		return localVideoUrl ? [localVideoUrl] : (config.videos || []);
+		return config.videos || [];
 	}
 
 	function sourceExists(src) {
-		if (src.indexOf("blob:") === 0) return Promise.resolve(true);
 		return fetch(src, { method: "HEAD", cache: "no-store" })
 			.then(function (response) { return response.ok; })
 			.catch(function () { return false; });
@@ -226,74 +222,22 @@
 		if (phase === "board") animateRows(rowBase());
 	});
 
-	function openDb() {
-		return new Promise(function (resolve, reject) {
-			var request = indexedDB.open("scion-display", 1);
-			request.onupgradeneeded = function () { request.result.createObjectStore("files"); };
-			request.onsuccess = function () { resolve(request.result); };
-			request.onerror = function () { reject(request.error); };
-		});
-	}
-
-	function dbRequest(mode, action) {
-		return openDb().then(function (db) {
-			return new Promise(function (resolve, reject) {
-				var request = action(db.transaction("files", mode).objectStore("files"));
-				request.onsuccess = function () { resolve(request.result); };
-				request.onerror = function () { reject(request.error); };
-			});
-		});
-	}
-
-	function setLocalVideo(file) {
-		if (localVideoUrl) URL.revokeObjectURL(localVideoUrl);
-		localVideoUrl = file ? URL.createObjectURL(file) : "";
-		videoIndex = 0;
-		updateHint(file ? file.name : "");
-	}
-
-	function updateHint(localName) {
-		hintVideo.textContent = localName
-			? "Video: " + localName + " (chosen on this computer)"
-			: "Video: " + ((config.videos || []).join(", ") || "none") + " from the site";
-	}
-
-	picker.addEventListener("change", function () {
-		var file = picker.files && picker.files[0];
-		picker.value = "";
-		if (!file) return;
-		setLocalVideo(file);
-		dbRequest("readwrite", function (store) { return store.put(file, "video"); }).catch(function () {});
-	});
-
-	function showHint() {
-		document.body.classList.add("show-hint");
+	function wake() {
 		document.body.classList.remove("is-idle");
 		clearTimeout(idleTimer);
-		idleTimer = setTimeout(function () {
-			document.body.classList.remove("show-hint");
-			document.body.classList.add("is-idle");
-		}, 4000);
+		idleTimer = setTimeout(function () { document.body.classList.add("is-idle"); }, 4000);
 	}
 
-	document.addEventListener("mousemove", showHint);
+	document.addEventListener("mousemove", wake);
 	document.addEventListener("keydown", function (event) {
 		var key = event.key.toLowerCase();
-		if (key === "v" && event.shiftKey) {
-			setLocalVideo(null);
-			dbRequest("readwrite", function (store) { return store.delete("video"); }).catch(function () {});
-		} else if (key === "v") {
-			picker.click();
-		} else if (key === "n") {
+		if (key === "n") {
 			if (phase === "video") endVideo();
 			else if (phase === "board") { clearTimeout(boardTimer); playNextVideo(); }
 		} else if (key === "f") {
 			if (document.fullscreenElement) document.exitFullscreen();
 			else document.documentElement.requestFullscreen().catch(function () {});
-		} else {
-			return;
 		}
-		showHint();
 	});
 
 	function keepAwake() {
@@ -302,12 +246,7 @@
 
 	document.addEventListener("visibilitychange", keepAwake);
 
-	updateHint("");
-	dbRequest("readonly", function (store) { return store.get("video"); })
-		.then(function (file) { if (file) setLocalVideo(file); })
-		.catch(function () {});
-
 	keepAwake();
-	showHint();
+	wake();
 	showBoard();
 })();
