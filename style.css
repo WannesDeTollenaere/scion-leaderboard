@@ -141,31 +141,6 @@ html, body {
 	letter-spacing: inherit;
 }
 
-.lb-live {
-	display: flex;
-	align-items: center;
-	gap: calc(0.6 * var(--u));
-	font-size: calc(1.333 * var(--u));
-	opacity: 0.75;
-}
-
-.lb-live i {
-	width: calc(0.9 * var(--u));
-	height: calc(0.9 * var(--u));
-	border-radius: 50%;
-	background: var(--red);
-	animation: pulse 2s ease-in-out infinite;
-}
-
-.lb-live.is-offline i {
-	background: rgba(28, 21, 21, 0.4);
-	animation: none;
-}
-
-@keyframes pulse {
-	50% { opacity: 0.3; }
-}
-
 .lb-row {
 	display: flex;
 	align-items: center;

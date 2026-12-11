@@ -11,7 +11,6 @@
 
 	var screen = document.getElementById("screen");
 	var rowsEl = document.getElementById("rows");
-	var pagesEl = document.getElementById("pages");
 	var videoLayer = document.getElementById("video-layer");
 	var video = document.getElementById("video");
 
@@ -51,16 +50,6 @@
 			li.hidden = !visible;
 			li.style.setProperty("--i", visible ? index - start : 0);
 		});
-
-		var count = pageCount();
-		pagesEl.innerHTML = "";
-		if (count > 1) {
-			for (var i = 0; i < count; i++) {
-				var dot = document.createElement("i");
-				if (i === page) dot.className = "is-active";
-				pagesEl.appendChild(dot);
-			}
-		}
 	}
 
 	function showPage(newPage, animate) {
