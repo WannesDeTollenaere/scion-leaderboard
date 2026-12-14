@@ -6,7 +6,7 @@
 	<title>Scion · Competition</title>
 	<meta name="robots" content="noindex">
 	<meta name="theme-color" content="#140909">
-	<link rel="stylesheet" href="qr.css?v=1">
+	<link rel="stylesheet" href="qr.css?v=3">
 </head>
 <body>
 	<div class="page">
@@ -21,7 +21,7 @@
 			</section>
 
 			<section id="claim" hidden>
-				<p class="subtitle">Leave your email so we can reach you if this time wins.</p>
+				<p class="subtitle">Leave your contact details so we can reach you if this time wins.</p>
 				<dl class="run">
 					<dt>Name</dt><dd id="run-name"></dd>
 					<dt>Time</dt><dd id="run-time"></dd>
@@ -32,22 +32,24 @@
 				<form id="form" novalidate>
 					<label for="email">Email</label>
 					<input id="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
+					<label for="phone">Phone number <span class="optional">(optional)</span></label>
+					<input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30">
 					<label class="consent">
 						<input id="consent" type="checkbox" required>
-						<span>I agree that the Scion team stores my email with this run and uses it only to contact me about this competition. It is deleted after the competition.</span>
+						<span>I agree that the Scion team stores my email and phone number with this run and uses them only to contact me about this competition. They are deleted after the competition.</span>
 					</label>
-					<button class="button" id="submit" type="submit">Save my email</button>
+					<button class="button" id="submit" type="submit">Save my details</button>
 					<p class="message" id="form-message" role="alert"></p>
 				</form>
 			</section>
 
 			<section id="done" hidden>
-				<p class="big-state">Your email is saved. Good luck!</p>
+				<p class="big-state">Your details are saved. Good luck!</p>
 				<p class="subtitle">We'll contact you if your time wins.</p>
 			</section>
 
 			<section id="claimed" hidden>
-				<p class="big-state">An email is already saved for this run.</p>
+				<p class="big-state">Contact details are already saved for this run.</p>
 				<p class="subtitle">If that's a mistake, ask someone at the Scion stand.</p>
 			</section>
 
@@ -56,6 +58,6 @@
 	</div>
 
 	<script src="common.js?v=1"></script>
-	<script src="claim.js?v=1"></script>
+	<script src="claim.js?v=2"></script>
 </body>
 </html>

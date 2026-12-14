@@ -55,9 +55,15 @@
 		formMessage.textContent = "";
 
 		var email = document.getElementById("email").value.trim();
+		var phone = document.getElementById("phone").value.trim();
 		var consent = document.getElementById("consent").checked;
 		if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
 			formMessage.textContent = "Please enter a valid email address.";
+			return;
+		}
+		var digits = phone.replace(/[^0-9]/g, "").length;
+		if (phone && (!/^\+?[0-9 ()./-]+$/.test(phone) || digits < 6 || digits > 15)) {
+			formMessage.textContent = "Please enter a valid phone number, or leave it empty.";
 			return;
 		}
 		if (!consent) {
@@ -66,12 +72,13 @@
 		}
 
 		submit.disabled = true;
-		api.rpc("competition_submit_email", { p_token: token, p_email: email, p_consent: consent })
+		api.rpc("competition_submit_email", { p_token: token, p_email: email, p_phone: phone, p_consent: consent })
 			.then(function (result) {
 				if (result === "saved") show("done");
 				else if (result === "already_claimed") show("claimed");
 				else if (result === "invalid_link") show("invalid");
 				else if (result === "invalid_email") formMessage.textContent = "Please enter a valid email address.";
+				else if (result === "invalid_phone") formMessage.textContent = "Please enter a valid phone number, or leave it empty.";
 				else formMessage.textContent = "Please tick the box to agree, otherwise we can't store your email.";
 			})
 			.catch(function () {

@@ -251,6 +251,7 @@
 		document.getElementById("modal-claimed").hidden = !claim.email;
 		document.getElementById("modal-hint").hidden = !!claim.email;
 		document.getElementById("modal-email").textContent = claim.email || "";
+		document.getElementById("modal-phone").textContent = claim.phone || "—";
 	}
 
 	function closeModal() {
@@ -272,7 +273,7 @@
 	document.getElementById("modal-reset").addEventListener("click", function () {
 		if (!openRun) return;
 		var run = openRun;
-		if (!confirm("Remove the saved email for " + (run.player_name || "Anonymous") + "? Their QR code stops working and you can make a new one.")) return;
+		if (!confirm("Remove the saved contact details for " + (run.player_name || "Anonymous") + "? Their QR code stops working and you can make a new one.")) return;
 		adminRpc("competition_reset_claim", { p_leaderboard_id: run.id }).then(function () {
 			delete claims[run.id];
 			closeModal();
@@ -284,19 +285,20 @@
 
 	function csvField(value) {
 		var text = value == null ? "" : String(value);
+		if (/^[=+\-@\t\r]/.test(text) && !/^="[^"]*"$/.test(text)) text = "'" + text;
 		return /[";\n\r]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
 	}
 
 	document.getElementById("export").addEventListener("click", function () {
 		adminRpc("competition_list_claims").then(function (list) {
-			var rows = [["Name", "Time", "Seconds", "Deaths", "Email", "Saved at"]];
+			var rows = [["Name", "Time", "Seconds", "Deaths", "Email", "Phone", "Saved at"]];
 			(list || []).filter(function (claim) { return claim.email; }).forEach(function (claim) {
-				rows.push([claim.player_name || "Anonymous", api.formatTime(claim.time_seconds), claim.time_seconds, claim.deaths, claim.email, claim.claimed_at]);
+				rows.push([claim.player_name || "Anonymous", api.formatTime(claim.time_seconds), claim.time_seconds, claim.deaths, claim.email, claim.phone ? '="' + claim.phone + '"' : "", claim.claimed_at]);
 			});
 			var csv = "﻿" + rows.map(function (row) { return row.map(csvField).join(";"); }).join("\r\n");
 			var link = document.createElement("a");
 			link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-			link.download = "scion-competition-emails.csv";
+			link.download = "scion-competition-contacts.csv";
 			link.click();
 			setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
 		}).catch(function (error) {

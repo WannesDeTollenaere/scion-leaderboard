@@ -6,7 +6,7 @@
 	<title>Scion · Competition admin</title>
 	<meta name="robots" content="noindex">
 	<meta name="theme-color" content="#140909">
-	<link rel="stylesheet" href="../qr.css?v=1">
+	<link rel="stylesheet" href="../qr.css?v=3">
 	<link rel="stylesheet" href="admin.css?v=2">
 </head>
 <body>
@@ -39,7 +39,7 @@
 					<button class="tab" type="button" data-mode="best">Best times</button>
 				</div>
 				<input id="search" type="search" placeholder="Search name…" autocomplete="off">
-				<button class="button button--small" id="export" type="button">Export emails</button>
+				<button class="button button--small" id="export" type="button">Export contacts</button>
 			</div>
 
 			<p class="summary" id="summary"></p>
@@ -66,7 +66,8 @@
 				<button class="button button--small" id="modal-copy" type="button">Copy</button>
 			</div>
 			<div class="modal-claimed" id="modal-claimed" hidden>
-				<p>Email saved: <b id="modal-email"></b></p>
+				<p>Email: <b id="modal-email"></b></p>
+				<p>Phone: <b id="modal-phone"></b></p>
 				<button class="link-button" id="modal-reset" type="button">Remove this email</button>
 			</div>
 		</div>
@@ -74,6 +75,6 @@
 
 	<script src="../../qr.js?v=2"></script>
 	<script src="../common.js?v=1"></script>
-	<script src="admin.js?v=1"></script>
+	<script src="admin.js?v=2"></script>
 </body>
 </html>

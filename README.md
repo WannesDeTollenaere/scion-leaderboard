@@ -20,7 +20,7 @@ Keys: **F** fullscreen, **N** skip to the next part. The cursor hides after 4 se
 
 ## Competition QR codes
 
-`/qr/admin/` lets admins pick a run and show a QR code. The player scans it, lands on `/qr/?c=<code>` and saves their email with that run.
+`/qr/admin/` lets admins pick a run and show a QR code. The player scans it, lands on `/qr/?c=<code>` and saves their email (and optionally phone number) with that run.
 
 One-time setup in the Supabase dashboard:
 
@@ -33,7 +33,7 @@ One-time setup in the Supabase dashboard:
    ```
 4. **Authentication → Sign In / Providers**: turn off *Allow new users to sign up*.
 
-Emails are only readable by admins (via the admin page's **Export emails**). After the competition, clear them with `delete from public.competition_claims;`.
+Emails and phone numbers are only readable by admins (via the admin page's **Export contacts**). After the competition, clear them with `delete from public.competition_claims;`.
 
 ## Publish on GitHub Pages
 
