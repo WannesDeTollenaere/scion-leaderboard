@@ -1,0 +1,221 @@
+.card--wide {
+	width: min(1100px, 100%);
+	padding: 40px 44px 44px;
+	background: var(--cream);
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.admin-head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.admin-user {
+	font-family: system-ui, sans-serif;
+	font-size: 14px;
+	display: flex;
+	gap: 12px;
+}
+
+.toolbar {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin: 24px 0 8px;
+}
+
+.toolbar input[type="search"] {
+	width: 220px;
+	margin: 0;
+}
+
+.tabs {
+	display: flex;
+	gap: 4px;
+}
+
+.tab {
+	padding: 6px 14px;
+	font: inherit;
+	font-size: 17px;
+	color: var(--ink);
+	background: rgba(242, 230, 223, 0.4);
+	border: 0;
+	border-bottom: 2px solid transparent;
+	cursor: pointer;
+}
+
+.tab.is-active {
+	border-color: var(--red);
+	background: rgba(242, 230, 223, 0.8);
+}
+
+.summary {
+	margin: 8px 0 12px;
+	font-family: system-ui, sans-serif;
+	font-size: 13px;
+	opacity: 0.8;
+}
+
+.runs {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 18px;
+}
+
+.runs th {
+	padding: 6px 8px;
+	font-size: 12px;
+	font-weight: normal;
+	letter-spacing: 2px;
+	text-align: left;
+	text-transform: uppercase;
+	border-bottom: 2px solid rgba(28, 21, 21, 0.7);
+}
+
+.runs td {
+	padding: 6px 8px;
+	border-bottom: 1px solid rgba(28, 21, 21, 0.25);
+	vertical-align: middle;
+}
+
+.runs tbody tr:hover {
+	background: rgba(242, 230, 223, 0.45);
+}
+
+.col-rank {
+	width: 48px;
+}
+
+.col-time, .col-deaths {
+	text-align: right !important;
+	font-variant-numeric: tabular-nums;
+}
+
+.col-when {
+	font-family: system-ui, sans-serif;
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.col-status {
+	font-family: system-ui, sans-serif;
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.status-saved {
+	color: #2f5d2c;
+	font-weight: 600;
+}
+
+.status-link {
+	color: var(--red);
+}
+
+.runs .button--small {
+	height: 34px;
+	font-size: 16px;
+}
+
+.modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4vh 4vw;
+	background: rgba(10, 4, 4, 0.75);
+}
+
+.modal-card {
+	position: relative;
+	width: min(520px, 100%);
+	max-height: 100%;
+	overflow: auto;
+	padding: 36px 40px 32px;
+	color: var(--ink);
+	background: var(--cream);
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+	text-align: center;
+}
+
+.modal-card h2 {
+	margin: 0;
+	font-size: 34px;
+	font-weight: normal;
+	overflow-wrap: anywhere;
+}
+
+.modal-close {
+	position: absolute;
+	top: 14px;
+	right: 18px;
+	font-family: system-ui, sans-serif;
+	font-size: 14px;
+}
+
+.modal-run {
+	margin: 6px 0 16px;
+	font-size: 20px;
+}
+
+.modal-qr svg {
+	display: block;
+	width: min(340px, 100%);
+	height: auto;
+	margin: 0 auto;
+}
+
+.modal-hint {
+	margin: 12px 0 16px;
+	font-family: system-ui, sans-serif;
+	font-size: 14px;
+}
+
+.modal-link {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.modal-link input {
+	flex: 1;
+	min-width: 0;
+	padding: 8px 10px;
+	font-family: system-ui, sans-serif;
+	font-size: 13px;
+	color: var(--ink);
+	background: rgba(255, 255, 255, 0.7);
+	border: 1px solid rgba(28, 21, 21, 0.3);
+}
+
+.modal-claimed {
+	margin-top: 18px;
+	padding: 12px;
+	font-family: system-ui, sans-serif;
+	font-size: 15px;
+	background: rgba(61, 107, 58, 0.12);
+	border-left: 4px solid #3d6b3a;
+	text-align: left;
+}
+
+.modal-claimed p {
+	margin: 0 0 6px;
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+	.card--wide {
+		padding: 28px 16px;
+	}
+
+	.col-when, .col-deaths {
+		display: none;
+	}
+}

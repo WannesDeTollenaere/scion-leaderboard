@@ -18,6 +18,23 @@ Settings at the top of `display/index.html`: `leaderboardSeconds` (30), `pageSec
 
 Keys: **F** fullscreen, **N** skip to the next part. The cursor hides after 4 seconds without mouse movement. Browsers only play sound after someone has clicked or pressed a key on the page once, so press **F** after opening it; until then the video plays muted.
 
+## Competition QR codes
+
+`/qr/admin/` lets admins pick a run and show a QR code. The player scans it, lands on `/qr/?c=<code>` and saves their email with that run.
+
+One-time setup in the Supabase dashboard:
+
+1. **SQL Editor** → New query → paste `supabase/competition.sql` → Run.
+2. **Authentication → Users → Add user** for each admin (email + password, tick *Auto confirm*).
+3. Make them admin in the SQL Editor:
+   ```sql
+   insert into public.competition_admins (user_id)
+   select id from auth.users where email = 'admin@example.com';
+   ```
+4. **Authentication → Sign In / Providers**: turn off *Allow new users to sign up*.
+
+Emails are only readable by admins (via the admin page's **Export emails**). After the competition, clear them with `delete from public.competition_claims;`.
+
 ## Publish on GitHub Pages
 
 1. Create an empty public repository on GitHub, for example `scion-leaderboard`, without a README.

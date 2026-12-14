@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Scion · Competition admin</title>
+	<meta name="robots" content="noindex">
+	<meta name="theme-color" content="#140909">
+	<link rel="stylesheet" href="../qr.css?v=1">
+	<link rel="stylesheet" href="admin.css?v=2">
+</head>
+<body>
+	<div class="page">
+		<main class="card" id="login-card">
+			<h1>Admin</h1>
+			<p class="subtitle">Sign in with your Scion admin account.</p>
+			<form id="login-form">
+				<label for="login-email">Email</label>
+				<input id="login-email" type="email" autocomplete="username" required>
+				<label for="login-password">Password</label>
+				<input id="login-password" type="password" autocomplete="current-password" required>
+				<button class="button" id="login-button" type="submit">Sign in</button>
+				<p class="message" id="login-message" role="alert"></p>
+			</form>
+		</main>
+
+		<main class="card card--wide" id="admin-card" hidden>
+			<div class="admin-head">
+				<h1>Competition</h1>
+				<div class="admin-user">
+					<span id="admin-email"></span>
+					<button class="link-button" id="logout" type="button">Sign out</button>
+				</div>
+			</div>
+
+			<div class="toolbar">
+				<div class="tabs" role="tablist">
+					<button class="tab is-active" type="button" data-mode="recent">Latest runs</button>
+					<button class="tab" type="button" data-mode="best">Best times</button>
+				</div>
+				<input id="search" type="search" placeholder="Search name…" autocomplete="off">
+				<button class="button button--small" id="export" type="button">Export emails</button>
+			</div>
+
+			<p class="summary" id="summary"></p>
+
+			<table class="runs">
+				<thead>
+					<tr><th class="col-rank"></th><th>Name</th><th class="col-time">Time</th><th class="col-deaths">Deaths</th><th class="col-when" id="when-head">When</th><th class="col-status">Email</th><th></th></tr>
+				</thead>
+				<tbody id="runs"></tbody>
+			</table>
+			<p class="message" id="admin-message" role="alert"></p>
+		</main>
+	</div>
+
+	<div class="modal" id="modal" hidden>
+		<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+			<button class="modal-close link-button" id="modal-close" type="button">Close</button>
+			<h2 id="modal-name"></h2>
+			<p class="modal-run" id="modal-run"></p>
+			<div class="modal-qr" id="modal-qr"></div>
+			<p class="modal-hint" id="modal-hint">Let the player scan this to save their email.</p>
+			<div class="modal-link">
+				<input id="modal-link" type="text" readonly>
+				<button class="button button--small" id="modal-copy" type="button">Copy</button>
+			</div>
+			<div class="modal-claimed" id="modal-claimed" hidden>
+				<p>Email saved: <b id="modal-email"></b></p>
+				<button class="link-button" id="modal-reset" type="button">Remove this email</button>
+			</div>
+		</div>
+	</div>
+
+	<script src="../../qr.js?v=2"></script>
+	<script src="../common.js?v=1"></script>
+	<script src="admin.js?v=1"></script>
+</body>
+</html>
