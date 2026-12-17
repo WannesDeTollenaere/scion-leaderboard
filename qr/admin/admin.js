@@ -26,7 +26,7 @@
 	var openRun = null;
 
 	function loadSession() {
-		try { session = JSON.parse(sessionStorage.getItem(SESSION_KEY)); } catch (e) { session = null; }
+		try { session = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) { session = null; }
 	}
 
 	function storeSession(data, email) {
@@ -36,12 +36,12 @@
 			expires_at: Date.now() / 1000 + (data.expires_in || 3600),
 			email: email || (data.user && data.user.email) || (session && session.email) || ""
 		};
-		sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+		localStorage.setItem(SESSION_KEY, JSON.stringify(session));
 	}
 
 	function clearSession() {
 		session = null;
-		sessionStorage.removeItem(SESSION_KEY);
+		localStorage.removeItem(SESSION_KEY);
 	}
 
 	function accessToken() {
@@ -306,6 +306,40 @@
 		});
 	});
 
+	function setupInstall() {
+		var installed = window.matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches || navigator.standalone === true;
+		if (installed) return;
+
+		var box = document.getElementById("install");
+		var button = document.getElementById("install-button");
+		var deferred = null;
+
+		window.addEventListener("beforeinstallprompt", function (event) {
+			event.preventDefault();
+			deferred = event;
+			box.hidden = false;
+			button.hidden = false;
+		});
+
+		button.addEventListener("click", function () {
+			if (!deferred) return;
+			deferred.prompt();
+			deferred.userChoice.then(function () {
+				deferred = null;
+				box.hidden = true;
+			});
+		});
+
+		window.addEventListener("appinstalled", function () { box.hidden = true; });
+
+		var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+		if (isIos) {
+			box.hidden = false;
+			document.getElementById("install-ios").hidden = false;
+		}
+	}
+
+	setupInstall();
 	loadSession();
 	if (session) enterAdmin();
 })();

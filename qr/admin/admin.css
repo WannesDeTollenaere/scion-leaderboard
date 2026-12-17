@@ -219,3 +219,74 @@
 		display: none;
 	}
 }
+
+.install {
+	margin: -8px 0 22px;
+}
+
+.install-hint {
+	margin: 0;
+	font-family: system-ui, sans-serif;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+@media (display-mode: fullscreen), (display-mode: standalone) {
+	.page {
+		padding: max(16px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+		justify-content: flex-start;
+	}
+}
+
+@media (max-width: 600px) {
+	.page {
+		padding-left: max(8px, env(safe-area-inset-left));
+		padding-right: max(8px, env(safe-area-inset-right));
+	}
+
+	.runs {
+		font-size: 16px;
+	}
+
+	.runs th, .runs td {
+		padding: 6px 4px;
+	}
+
+	.col-rank {
+		width: 28px;
+	}
+
+	.toolbar {
+		gap: 10px;
+	}
+
+	.toolbar input[type="search"] {
+		flex: 1;
+		width: auto;
+		min-width: 140px;
+	}
+
+	.modal {
+		padding: 0;
+	}
+
+	.modal-card {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		width: 100%;
+		height: 100%;
+		max-height: none;
+		padding: max(48px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+		box-shadow: none;
+	}
+
+	.modal-close {
+		top: max(14px, env(safe-area-inset-top));
+		font-size: 17px;
+	}
+
+	.modal-qr svg {
+		width: min(88vw, 60vh);
+	}
+}
